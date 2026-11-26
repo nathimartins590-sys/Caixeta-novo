@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 5 - Sensores</title>
+</head>
+<body>
+  <h1>Sensores do aparelho</h1>
+  <button id="btn-listar" type="button">Listar sensores</button>
+  <ul id="lista-sensores"></ul>
+
+  <script>
+    const aparelho = {
+      modelo: 'Galaxy A55',
+      so: 'Android',
+      preco: 2299,
+      sensores: ['acelerômetro', 'giroscópio', 'NFC', 'impressão digital'],
+    };
+
+    const botao = document.getElementById('btn-listar');
+    const lista = document.getElementById('lista-sensores');
+
+    botao.addEventListener('click', () => {
+      lista.innerHTML = '';
+
+      aparelho.sensores.forEach((sensor) => {
+        const item = document.createElement('li');
+        item.textContent = sensor;
+        lista.appendChild(item);
+      });
+    });
+  </script>
+</body>
+</html>
